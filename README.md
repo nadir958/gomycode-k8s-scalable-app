@@ -48,3 +48,12 @@ kubectl top pods
 kubectl logs -l app=web-app --tail=50
 kubectl describe deployment web-app-deployment
 ```
+
+## 6. Résultats d'exécution & Monitoring (k3s)
+- **Pods, Service, Ingress, PV/PVC, HPA** : 2 pods `Running`, `web-app-pvc` `Bound`, `web-app-hpa` actif (`cpu: 3%/50%`, min `2`, max `5`).
+- **Test Ingress & Persistance** (`curl -s -H "Host: web-app.local" http://localhost`) :
+  - Requête 1 : `{"app":"scalable-web-app","env":"production","visits":1,"pod":"web-app-deployment-7d45dd68c5-7grth"}`
+  - Requête 2 : `{"app":"scalable-web-app","env":"production","visits":2,"pod":"web-app-deployment-7d45dd68c5-phb6g"}`
+- **`kubectl top pods`** : `1m` CPU, `21Mi` / `26Mi` RAM.
+
+![Kubernetes Verification](screenshots/k8s-verification.png)
