@@ -56,4 +56,4 @@ kubectl describe deployment web-app-deployment
   - Requête 2 : `{"app":"scalable-web-app","env":"production","visits":2,"pod":"web-app-deployment-7d45dd68c5-phb6g"}`
 - **`kubectl top pods`** : `1m` CPU, `21Mi` / `26Mi` RAM.
 
-![Kubernetes Verification](screenshots/k8s-verification.png)
+![Kubernetes Verification](screenshots/k8s-verification.jpg)
